@@ -3,7 +3,15 @@
 #include "KRandomRootInterface.h"
 #include "KSGeneratorsMessage.h"
 
-#include "RVersion.h"
+#if defined(__has_include)
+  #if __has_include(<ROOT/RVersion.hxx>)
+    #include <ROOT/RVersion.hxx>
+  #else
+    #include <RVersion.h>
+  #endif
+#else
+  #include <RVersion.h>
+#endif
 
 namespace Kassiopeia
 {
