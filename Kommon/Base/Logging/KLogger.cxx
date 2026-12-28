@@ -68,6 +68,10 @@ inline const char* level2Color(KLogger::ELevel level)
 
 using namespace log4cxx;
 
+#if defined(LOG4CXX_ABI_VERSION) && LOG4CXX_ABI_VERSION > 15
+#define KASPER_LOG4CXX_POOLLESS_FORMAT
+#endif
+
 namespace
 {
 
@@ -135,7 +139,11 @@ class LOG4CXX_EXPORT ColoredPatternLayout : public PatternLayout
     ~ColoredPatternLayout() override = default;
 
   protected:
+#ifdef KASPER_LOG4CXX_POOLLESS_FORMAT
+    void format(LogString& output, const spi::LoggingEventPtr& event) const override;
+#else
     void format(LogString& output, const spi::LoggingEventPtr& event, helpers::Pool& pool) const override;
+#endif
 };
 
 LOG4CXX_PTR_DEF(ColoredPatternLayout);
@@ -146,12 +154,20 @@ LOG4CXX_PTR_DEF(ColoredPatternLayout);
 
 IMPLEMENT_LOG4CXX_OBJECT(ColoredPatternLayout)
 
+#ifdef KASPER_LOG4CXX_POOLLESS_FORMAT
+void ColoredPatternLayout::format(LogString& output, const spi::LoggingEventPtr& event) const
+{
+    PatternLayout::format(output, event);
+#else
 void ColoredPatternLayout::format(LogString& output, const spi::LoggingEventPtr& event, helpers::Pool& pool) const
 {
     PatternLayout::format(output, event, pool);
+#endif
     output = level2Color(ptr2Level(event->getLevel())) + output + skEndColor;
     return;
 }
+
+#undef KASPER_LOG4CXX_POOLLESS_FORMAT
 
 
 struct StaticInitializer
