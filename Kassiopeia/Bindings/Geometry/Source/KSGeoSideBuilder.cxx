@@ -19,7 +19,7 @@ STATICINT sKSGeoSideStructure =
     KSGeoSideBuilder::ComplexElement<KSCommandMemberAddMagneticFieldData>("add_magnetic_field") +
     KSGeoSideBuilder::ComplexElement<KSCommandMemberRemoveMagneticFieldData>("remove_magnetic_field") +
     KSGeoSideBuilder::ComplexElement<KSCommandMemberAddElectricFieldData>("add_electric_field") +
-    KSGeoSideBuilder::ComplexElement<KSCommandMemberRemoveElectricFieldData>("remove_magnetic_field") +
+    KSGeoSideBuilder::ComplexElement<KSCommandMemberRemoveElectricFieldData>("remove_electric_field") +
     KSGeoSideBuilder::ComplexElement<KSCommandMemberSetSurfaceInteractionData>("set_surface_interaction") +
     KSGeoSideBuilder::ComplexElement<KSCommandMemberClearSurfaceInteractionData>("clear_surface_interaction") +
     KSGeoSideBuilder::ComplexElement<KSCommandMemberAddStepModifierData>("add_step_modifier") +
