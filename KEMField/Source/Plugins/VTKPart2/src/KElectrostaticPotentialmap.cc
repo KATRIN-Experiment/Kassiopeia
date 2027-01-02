@@ -163,7 +163,7 @@ bool KCubicInterpolationPotentialMapVTK::GetValue(const string& array, const KPo
     if (data == nullptr) return false;
 
     // get coordinates of surrounding mesh points
-    static const char map[64][3] = {
+    static const signed char map[64][3] = {
         //
         {-1, -1, -1},  // 00
         {-1, -1, 0},

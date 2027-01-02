@@ -242,7 +242,7 @@ bool KCubicInterpolationMagfieldMapVTK::GetValue(const string& array, const KPos
     if (data == nullptr) return false;
 
     // get coordinates of surrounding mesh points
-    static const char map[64][3] = {
+    static const signed char map[64][3] = {
         //
         {-1, -1, -1},  // 00
         {-1, -1, 0},
